@@ -10,14 +10,14 @@ interface MarqueeItem {
 }
 
 const marqueeItems: MarqueeItem[] = [
-  { id: 1, value: "00+", label: "Lorem ipsum", icon: <Award size={20} /> },
-  { id: 2, value: "000+", label: "Dolor sit", icon: <Car size={20} /> },
-  { id: 3, value: "00%", label: "Amet consectetur", icon: <ThumbsUp size={20} /> },
-  { id: 4, value: "00h", label: "Adipiscing elit", icon: <Zap size={20} /> },
-  { id: 5, value: "0", label: "Sed do eiusmod", icon: <Wrench size={20} /> },
-  { id: 6, value: "000%", label: "Tempor incididunt", icon: <Shield size={20} /> },
-  { id: 7, value: "0j/0", label: "Labore dolore", icon: <Clock size={20} /> },
-  { id: 8, value: "0.0/0", label: "Magna aliqua", icon: <Star size={20} /> },
+  { id: 1, value: "100+", label: "Lorem ipsum", icon: <Award size={20} /> },
+  { id: 2, value: "100+", label: "Dolor sit", icon: <Car size={20} /> },
+  { id: 3, value: "100%", label: "Amet consectetur", icon: <ThumbsUp size={20} /> },
+  { id: 4, value: "100h", label: "Adipiscing elit", icon: <Zap size={20} /> },
+  { id: 5, value: "100", label: "Sed do eiusmod", icon: <Wrench size={20} /> },
+  { id: 6, value: "100%", label: "Tempor incididunt", icon: <Shield size={20} /> },
+  { id: 7, value: "100j", label: "Labore dolore", icon: <Clock size={20} /> },
+  { id: 8, value: "100", label: "Magna aliqua", icon: <Star size={20} /> },
 ];
 
 function MarqueeRow({ direction = "left" }: { direction?: "left" | "right" }) {

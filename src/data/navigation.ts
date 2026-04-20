@@ -9,10 +9,10 @@ export const navItems: NavItem[] = [
 ];
 
 export const stats: Stat[] = [
-  { id: 1, value: "00+", label: "Lorem ipsum" },
-  { id: 2, value: "000+", label: "Dolor sit amet" },
-  { id: 3, value: "00%", label: "Consectetur" },
-  { id: 4, value: "00h", label: "Adipiscing elit" },
+  { id: 1, value: "100+", label: "Lorem ipsum" },
+  { id: 2, value: "100+", label: "Dolor sit amet" },
+  { id: 3, value: "100%", label: "Consectetur" },
+  { id: 4, value: "100h", label: "Adipiscing elit" },
 ];
 
 export const schedule: ScheduleItem[] = [
