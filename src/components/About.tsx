@@ -1,7 +1,35 @@
-import React from "react";
-import { motion } from "framer-motion";
+import React, { useEffect, useRef, useState } from "react";
+import { motion, useInView } from "framer-motion";
 import { SectionBadge } from "@/components/ui/SectionBadge";
 import { AnimatedCounter } from "@/components/ui/AnimatedCounter";
+
+function BigAnimatedNumber({ value, suffix = "" }: { value: number; suffix?: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const inView = useInView(ref, { once: true, margin: "-80px" });
+  const [n, setN] = useState(0);
+
+  useEffect(() => {
+    if (!inView) return;
+    const start = performance.now();
+    const duration = 2000;
+    let raf = 0;
+    const tick = (t: number) => {
+      const p = Math.min((t - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - p, 3);
+      setN(Math.round(eased * value));
+      if (p < 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [inView, value]);
+
+  return (
+    <span ref={ref}>
+      {n}
+      {suffix}
+    </span>
+  );
+}
 
 const features = [
   { icon: "✅", text: "Lorem ipsum dolor" },
@@ -13,9 +41,9 @@ const features = [
 ];
 
 const aboutStats = [
-  { id: 1, value: "000+", label: "Lorem ipsum" },
-  { id: 2, value: "00%", label: "Dolor sit" },
-  { id: 3, value: "00+", label: "Amet" },
+  { id: 1, value: "100+", label: "Lorem ipsum" },
+  { id: 2, value: "100%", label: "Dolor sit" },
+  { id: 3, value: "100+", label: "Amet" },
 ];
 
 export function About() {
@@ -46,7 +74,7 @@ export function About() {
 
             <div className="relative z-10">
               <div className="font-heading text-[100px] font-black text-accent-500 leading-none tracking-tighter">
-                00+
+                <BigAnimatedNumber value={100} suffix="+" />
               </div>
               <div className="font-heading text-2xl font-semibold text-white mt-2">
                 Lorem ipsum
